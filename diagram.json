@@ -1,0 +1,435 @@
+{
+ "version": 1,
+ "author": "FilterWise",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-devkit-c-v4",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "p0",
+   "left": -260,
+   "top": -260,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "p1",
+   "left": -260,
+   "top": -150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "p2",
+   "left": -260,
+   "top": -40,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "p3",
+   "left": -260,
+   "top": 70,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "p4",
+   "left": -260,
+   "top": 180,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "p5",
+   "left": -260,
+   "top": 290,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-dht22",
+   "id": "dht",
+   "left": -260,
+   "top": 400,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r0",
+   "left": 170,
+   "top": -10,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "green",
+   "left": 280,
+   "top": -60,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r1",
+   "left": 170,
+   "top": 70,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "yellow",
+   "left": 280,
+   "top": 20,
+   "attrs": {
+    "color": "yellow"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r2",
+   "left": 170,
+   "top": 150,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "red",
+   "left": 280,
+   "top": 100,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r3",
+   "left": 170,
+   "top": 230,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "blue",
+   "left": 280,
+   "top": 180,
+   "attrs": {
+    "color": "blue"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r4",
+   "left": 170,
+   "top": 310,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "white",
+   "left": 280,
+   "top": 260,
+   "attrs": {
+    "color": "white"
+   }
+  },
+  {
+   "type": "board-ssd1306",
+   "id": "oled",
+   "left": 150,
+   "top": -220,
+   "attrs": {
+    "i2cAddress": "0x3c"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "sw",
+   "left": 280,
+   "top": 360,
+   "attrs": {}
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "p0:SIG",
+   "esp:34",
+   "green",
+   []
+  ],
+  [
+   "p0:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "p0:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "p1:SIG",
+   "esp:35",
+   "green",
+   []
+  ],
+  [
+   "p1:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "p1:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "p2:SIG",
+   "esp:32",
+   "green",
+   []
+  ],
+  [
+   "p2:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "p2:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "p3:SIG",
+   "esp:33",
+   "green",
+   []
+  ],
+  [
+   "p3:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "p3:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "p4:SIG",
+   "esp:VP",
+   "green",
+   []
+  ],
+  [
+   "p4:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "p4:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "p5:SIG",
+   "esp:VN",
+   "green",
+   []
+  ],
+  [
+   "p5:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "p5:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "dht:SDA",
+   "esp:15",
+   "green",
+   []
+  ],
+  [
+   "dht:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "dht:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:25",
+   "r0:1",
+   "green",
+   []
+  ],
+  [
+   "r0:2",
+   "green:A",
+   "green",
+   []
+  ],
+  [
+   "green:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:26",
+   "r1:1",
+   "yellow",
+   []
+  ],
+  [
+   "r1:2",
+   "yellow:A",
+   "yellow",
+   []
+  ],
+  [
+   "yellow:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:27",
+   "r2:1",
+   "red",
+   []
+  ],
+  [
+   "r2:2",
+   "red:A",
+   "red",
+   []
+  ],
+  [
+   "red:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:4",
+   "r3:1",
+   "blue",
+   []
+  ],
+  [
+   "r3:2",
+   "blue:A",
+   "blue",
+   []
+  ],
+  [
+   "blue:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:18",
+   "r4:1",
+   "gray",
+   []
+  ],
+  [
+   "r4:2",
+   "white:A",
+   "gray",
+   []
+  ],
+  [
+   "white:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "oled:GND",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "oled:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "oled:SCL",
+   "esp:22",
+   "orange",
+   []
+  ],
+  [
+   "oled:SDA",
+   "esp:21",
+   "purple",
+   []
+  ],
+  [
+   "sw:2",
+   "esp:19",
+   "green",
+   []
+  ],
+  [
+   "sw:1",
+   "esp:GND.2",
+   "black",
+   []
+  ]
+ ]
+}
