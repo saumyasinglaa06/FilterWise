@@ -1,12 +1,16 @@
-# FilterWise — live MQTT dashboard
+# FilterWise
 
-1. Extract this folder.
-2. From this folder run `py -m http.server 8000`.
-3. Open `http://localhost:8000`.
-4. Start your Wokwi ESP32 simulation and click **Connect** on the dashboard. Keep the topic exactly the same as the ESP32 sketch (default: `filterwise/team-change-me`).
+FilterWise is a hackathon prototype that helps small factories spot filter and dust problems and understand what to do next, in simple English and Hindi.
 
-The browser connects to HiveMQ over MQTT WebSockets (`wss://broker.hivemq.com:8884/mqtt`). The ESP32 can continue using MQTT TCP port 1883. The dashboard displays the ESP32 pressure, temperature, humidity, and status. It does not invent airflow or feed pressure-only data into the separate airflow-dependent filter rules.
+## Features
+- Live pressure, temperature and humidity from a simulated ESP32
+- Picture-based maintenance guidance
+- Machine-failure risk model trained on the synthetic UCI AI4I 2020 dataset
+- Dust hotspot map, simulated mist and fan control, and boundary drift warning
+- Daily reports stored through Vercel and Upstash Redis
 
-**Demo safety:** HiveMQ public broker and topic are public. Use a unique topic for a demo; do not publish sensitive data. Pressure mapping and status thresholds are illustrative only. This is not validated for plant control or industrial safety.
+## Tech stack
+ESP32 (Wokwi), MQTT (HiveMQ), HTML/JavaScript, Python, scikit-learn, Vercel Functions, Upstash Redis
 
-Run tests with `node test.js` if Node.js is installed.
+## Limitations
+All sensor readings are simulated and thresholds are demo values. This is a decision-support prototype, not a certified safety, control or emissions-compliance system.
