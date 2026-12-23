@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FilterWise daily report</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;background:#f5f7ee;color:#303d35;max-width:720px;margin:auto;padding:20px}table{width:100%;border-collapse:collapse;background:#fffef9}td,th{border:1px solid #d7e0d0;padding:8px;text-align:left}@media print{input,button,a{display:none}}</style>
+<a href="index.html">Back to dashboard</a><h1>Daily report <span lang="hi">दैनिक रिपोर्ट</span></h1><input type="date" id="d"> <button onclick="print()">Print or save PDF</button><p id="sum"></p><table id="t"></table><p>Simulated readings. Time covered is estimated from 30-second samples. Days use India time.</p>
+<script>
+const $=id=>document.getElementById(id);
+async function load(){$("sum").textContent="Loading…";$("t").innerHTML="";
+try{const r=await fetch("/api/report?date="+$("d").value),j=await r.json();if(!r.ok)throw Error(j.error);const a=j.today,b=j.yesterday||{};
+if(!a){$("sum").textContent="No readings saved for this day.";return}
+$("sum").innerHTML=(a.critical?"Critical pressure was recorded. Tell the maintenance person.<br><span lang=hi>गंभीर दबाव दर्ज हुआ। मेंटेनेंस वाले को बताएँ।</span>":a.warning?"Pressure warnings were recorded. Ask for a filter check.<br><span lang=hi>दबाव की चेतावनी मिली। फ़िल्टर की जाँच कराएँ।</span>":"No pressure warnings in the saved readings.<br><span lang=hi>सहेजी गई रीडिंग में दबाव की कोई चेतावनी नहीं।</span>");
+const rows=[["Minutes covered","minutes"],["Average pressure (Pa)","avgPressure"],["Highest pressure (Pa)","maxPressure"],["Warning readings","warning"],["Critical readings","critical"],["Average temperature (°C)","avgTemp"],["Highest dust: crusher, conveyor, loading","maxDust"],["Mist starts seen","mistStarts"],["Boundary drift readings","drift"]];
+$("t").innerHTML="<tr><th>Measure<th>This day<th>Day before</tr>"+rows.map(([n,k])=>`<tr><td>${n}<td>${a[k]??"—"}<td>${b[k]??"—"}</tr>`).join("")}catch(e){$("sum").textContent=e.message||"Report unavailable."}}
+$("d").value=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);$("d").onchange=load;load();
+</script></html>
